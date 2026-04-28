@@ -1,0 +1,10 @@
+Flask==3.0.3
+numpy==1.26.4
+librosa==0.10.2.post1
+soundfile==0.12.1
+scikit-learn==1.5.2
+joblib==1.4.2
+torch==2.11.0
+transformers==4.51.3
+accelerate==1.6.0
+hf_xet==1.1.5

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500" fill="none">
+  <rect width="800" height="500" rx="18" fill="#070B1D"/>
+  <rect x="50" y="50" width="700" height="400" rx="12" fill="#0E1633" stroke="#28408A"/>
+  <text x="400" y="95" fill="#D5E4FF" text-anchor="middle" font-family="Arial" font-size="24" font-weight="700">Confusion Matrix (Sample)</text>
+  <g opacity="0.95">
+    <rect x="180" y="130" width="70" height="45" fill="#163275"/>
+    <rect x="250" y="130" width="70" height="45" fill="#1E3E8D"/>
+    <rect x="320" y="130" width="70" height="45" fill="#2C56B2"/>
+    <rect x="390" y="130" width="70" height="45" fill="#2369CC"/>
+    <rect x="460" y="130" width="70" height="45" fill="#227FDC"/>
+    <rect x="530" y="130" width="70" height="45" fill="#1D9BEA"/>
+    <rect x="600" y="130" width="70" height="45" fill="#19B7F2"/>
+
+    <rect x="180" y="175" width="70" height="45" fill="#2A4AA5"/>
+    <rect x="250" y="175" width="70" height="45" fill="#1C8CE4"/>
+    <rect x="320" y="175" width="70" height="45" fill="#2D4DB0"/>
+    <rect x="390" y="175" width="70" height="45" fill="#2A5ABB"/>
+    <rect x="460" y="175" width="70" height="45" fill="#205FBD"/>
+    <rect x="530" y="175" width="70" height="45" fill="#2667B8"/>
+    <rect x="600" y="175" width="70" height="45" fill="#2A4E9E"/>
+
+    <rect x="180" y="220" width="70" height="45" fill="#21468E"/>
+    <rect x="250" y="220" width="70" height="45" fill="#2A57AE"/>
+    <rect x="320" y="220" width="70" height="45" fill="#15A7EF"/>
+    <rect x="390" y="220" width="70" height="45" fill="#2A58B5"/>
+    <rect x="460" y="220" width="70" height="45" fill="#2E61BF"/>
+    <rect x="530" y="220" width="70" height="45" fill="#2A57AE"/>
+    <rect x="600" y="220" width="70" height="45" fill="#2A4E9E"/>
+
+    <rect x="180" y="265" width="70" height="45" fill="#1E3E8D"/>
+    <rect x="250" y="265" width="70" height="45" fill="#2667B8"/>
+    <rect x="320" y="265" width="70" height="45" fill="#2C56B2"/>
+    <rect x="390" y="265" width="70" height="45" fill="#18B4F1"/>
+    <rect x="460" y="265" width="70" height="45" fill="#2C5DBA"/>
+    <rect x="530" y="265" width="70" height="45" fill="#2766BA"/>
+    <rect x="600" y="265" width="70" height="45" fill="#2A5ABB"/>
+
+    <rect x="180" y="310" width="70" height="45" fill="#1A3B87"/>
+    <rect x="250" y="310" width="70" height="45" fill="#2157AA"/>
+    <rect x="320" y="310" width="70" height="45" fill="#2359AE"/>
+    <rect x="390" y="310" width="70" height="45" fill="#2D5EBC"/>
+    <rect x="460" y="310" width="70" height="45" fill="#15A5EE"/>
+    <rect x="530" y="310" width="70" height="45" fill="#2564BC"/>
+    <rect x="600" y="310" width="70" height="45" fill="#2668BE"/>
+
+    <rect x="180" y="355" width="70" height="45" fill="#1B3D89"/>
+    <rect x="250" y="355" width="70" height="45" fill="#214E9D"/>
+    <rect x="320" y="355" width="70" height="45" fill="#2452A6"/>
+    <rect x="390" y="355" width="70" height="45" fill="#2359AE"/>
+    <rect x="460" y="355" width="70" height="45" fill="#2D5EBC"/>
+    <rect x="530" y="355" width="70" height="45" fill="#16A8EF"/>
+    <rect x="600" y="355" width="70" height="45" fill="#2C58B0"/>
+  </g>
+  <text x="120" y="410" fill="#8DA7D8" font-size="16" font-family="Arial">True labels</text>
+  <text x="625" y="440" fill="#8DA7D8" font-size="16" font-family="Arial">Predicted labels</text>
+</svg>

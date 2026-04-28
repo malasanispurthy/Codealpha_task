@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.venv/
+uploads/
+model/
+data/raw/
+*.zip
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.safetensors

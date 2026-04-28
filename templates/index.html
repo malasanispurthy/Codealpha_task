@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Voice Emotion Recognition System Using Deep Learning</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Sora:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <header class="top-nav">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        Voice Emotion AI
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#input">Input</a>
+        <a href="#result">Results</a>
+        <a href="#dashboard">Dashboard</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero reveal" id="home">
+        <div class="hero-content glass">
+          <p class="eyebrow">Voice Emotion Recognition System Using Deep Learning</p>
+          <h1>Detect Emotions Through Voice using AI</h1>
+          <p class="hero-subtitle">
+            Upload a voice clip or record live speech to analyze emotional tone with MFCC features and deep neural models.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#input">Upload Voice</a>
+            <button class="btn btn-secondary" id="jumpLiveBtn">Start Live Recording</button>
+            <a class="btn btn-ghost" href="#about">Learn More</a>
+          </div>
+        </div>
+        <div class="hero-visual glass">
+          <div class="mic-orb">
+            <div class="pulse pulse-1"></div>
+            <div class="pulse pulse-2"></div>
+            <div class="pulse pulse-3"></div>
+            <div class="mic-core">🎙️</div>
+          </div>
+          <p>Real-time Voice Signal Intelligence</p>
+        </div>
+      </section>
+
+      <section class="about reveal" id="about">
+        <div class="section-title">
+          <h2>About the Project</h2>
+          <p>AI-powered emotion detection from voice in a few seconds.</p>
+        </div>
+        <div class="cards">
+          <article class="glass card">
+            <h3>How it works</h3>
+            <p>Audio is cleaned, transcribed, and analyzed with a transformer model focused on sentence meaning, with acoustic cues as support.</p>
+          </article>
+          <article class="glass card">
+            <h3>Recognized emotions</h3>
+            <p>Happy, Sad, Angry, Fear, Surprise, Neutral, and Disgust.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="input-section reveal" id="input">
+        <div class="section-title">
+          <h2>Audio Input</h2>
+          <p>Upload a file or capture live speech.</p>
+        </div>
+
+        <div class="input-grid">
+          <article class="glass panel">
+            <h3>Upload Audio File</h3>
+            <p>Supports .wav and .mp3 files.</p>
+            <label class="dropzone" id="dropzone">
+              <input type="file" id="audioFile" accept=".wav,.mp3,audio/*" />
+              <span id="fileName">Drag and drop audio here, or click to browse</span>
+            </label>
+            <button class="btn btn-primary full" id="uploadPredictBtn">Analyze Uploaded Audio</button>
+          </article>
+
+          <article class="glass panel" id="livePanel">
+            <h3>Live Microphone Recording</h3>
+            <p>Record voice and predict emotion instantly.</p>
+            <div class="live-controls">
+              <button class="btn btn-secondary" id="startRecordBtn">Start Recording</button>
+              <button class="btn btn-danger" id="stopRecordBtn" disabled>Stop Recording</button>
+            </div>
+            <canvas id="waveformCanvas" width="800" height="180"></canvas>
+            <button class="btn btn-primary full" id="livePredictBtn" disabled>Analyze Live Recording</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="result-section reveal" id="result">
+        <div class="section-title">
+          <h2>Prediction Result</h2>
+          <p>Detailed emotional insights from voice.</p>
+        </div>
+
+        <div class="result-grid">
+          <article class="glass panel large">
+            <div class="result-header">
+              <div>
+                <h3 id="emotionLabel">Waiting for analysis...</h3>
+                <p id="confidenceLabel">Confidence: --</p>
+              </div>
+              <div class="emoji" id="emotionEmoji">🤖</div>
+            </div>
+            <div class="stats">
+              <div class="stat">
+                <span>Pitch</span>
+                <strong id="pitchStat">-- Hz</strong>
+              </div>
+              <div class="stat">
+                <span>Energy</span>
+                <strong id="energyStat">--</strong>
+              </div>
+              <div class="stat">
+                <span>Frequency</span>
+                <strong id="frequencyStat">-- Hz</strong>
+              </div>
+            </div>
+            <div class="audio-preview" id="audioPreview"></div>
+          </article>
+
+          <article class="glass panel">
+            <h3>Prediction History</h3>
+            <p class="muted">Recent model outputs from this browser session.</p>
+            <div class="history-wrap">
+              <table class="history-table">
+                <thead>
+                  <tr>
+                    <th>Time</th>
+                    <th>Emotion</th>
+                    <th>Confidence</th>
+                  </tr>
+                </thead>
+                <tbody id="historyBody">
+                  <tr>
+                    <td colspan="3" class="history-empty">No predictions yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="dashboard reveal" id="dashboard">
+        <div class="section-title">
+          <h2>Visualization Dashboard</h2>
+          <p>Probability, accuracy and confusion insights.</p>
+        </div>
+
+        <div class="charts-grid">
+          <article class="glass panel">
+            <h3>Emotion Probability</h3>
+            <canvas id="probabilityChart" height="220"></canvas>
+          </article>
+          <article class="glass panel">
+            <h3>Model Accuracy</h3>
+            <canvas id="accuracyChart" height="220"></canvas>
+          </article>
+          <article class="glass panel">
+            <h3>Confusion Matrix</h3>
+            <img
+              src="{{ url_for('static', filename='assets/confusion-matrix-placeholder.svg') }}"
+              alt="Confusion matrix"
+              class="confusion-matrix"
+            />
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+  </body>
+</html>
